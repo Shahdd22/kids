@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kids Coding Zone - LMS-GL</title>
+    <meta name="description" content="Fun programming courses for kids - Learn coding with games and puzzles!">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/kids-style.css">
+</head>
+<body class="kids-theme">
+    
+    <!-- Kids Navigation -->
+    <nav class="kids-navbar">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center py-2">
+                <a href="index.html" class="kids-logo d-flex align-items-center">
+                    <div class="logo-icon me-2">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <span class="fw-bold">Kids Coding Zone</span>
+                </a>
+                
+                <div class="kids-nav-links d-none d-md-flex gap-4">
+                    <a href="index.html" class="active"><i class="fas fa-home me-1"></i> Home</a>
+                    <a href="courses.html"><i class="fas fa-book me-1"></i> Courses</a>
+                    <a href="games.html"><i class="fas fa-gamepad me-1"></i> Games</a>
+                    <a href="achievements.html"><i class="fas fa-trophy me-1"></i> Badges</a>
+                </div>
+                
+                <div class="d-flex align-items-center gap-3">
+                    <div class="kids-xp-display">
+                        <i class="fas fa-star text-warning me-1"></i>
+                        <span id="totalXp">0</span> XP
+                    </div>
+                    <div class="dropdown">
+                        <button class="btn btn-kids-profile dropdown-toggle" data-bs-toggle="dropdown">
+                            <img src="https://ui-avatars.com/api/?name=Kid&background=FF6B6B&color=fff" 
+                                 class="rounded-circle me-1" width="32" height="32" id="userAvatar">
+                            <span id="userName">Kid</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="dashboard.html"><i class="fas fa-user me-2"></i>My Profile</a></li>
+                            <li><a class="dropdown-item" href="achievements.html"><i class="fas fa-trophy me-2"></i>My Badges</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="../login.html"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="kids-hero">
+        <div class="hero-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+        <div class="container position-relative">
+            <div class="row align-items-center min-vh-80">
+                <div class="col-lg-6">
+                    <div class="hero-content">
+                        <span class="badge-kids mb-3 d-inline-block">
+                            <i class="fas fa-sparkles me-1"></i> For Ages 6-14
+                        </span>
+                        <h1 class="display-3 fw-bold mb-4">
+                            Learn to Code,<br>
+                            <span class="text-gradient">Play & Create!</span>
+                        </h1>
+                        <p class="lead mb-4">
+                            🎮 Fun games and puzzles to learn programming. 
+                            Build your own games, animate stories, and become a coding superstar!
+                        </p>
+                        <div class="d-flex flex-wrap gap-3">
+                            <a href="courses.html" class="btn btn-kids-primary btn-lg px-5">
+                                <i class="fas fa-rocket me-2"></i> Start Learning
+                            </a>
+                            <a href="games.html" class="btn btn-kids-secondary btn-lg px-5">
+                                <i class="fas fa-gamepad me-2"></i> Play Games
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 d-none d-lg-block">
+                    <div class="hero-mascot">
+                        <div class="mascot-container">
+                            <img src="https://img.icons8.com/color/200/coder.png" alt="Coding Mascot" class="mascot-img">
+                            <div class="floating-badge badge-1"><i class="fas fa-star"></i></div>
+                            <div class="floating-badge badge-2"><i class="fas fa-bolt"></i></div>
+                            <div class="floating-badge badge-3"><i class="fas fa-heart"></i></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="kids-stats py-5">
+        <div class="container">
+            <div class="row g-4 justify-content-center">
+                <div class="col-6 col-md-3">
+                    <div class="stat-card-kids text-center">
+                        <div class="stat-icon-kids mb-2">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3 class="fw-bold mb-0">10K+</h3>
+                        <p class="mb-0">Happy Coders</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-card-kids text-center">
+                        <div class="stat-icon-kids mb-2">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <h3 class="fw-bold mb-0">50+</h3>
+                        <p class="mb-0">Fun Lessons</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-card-kids text-center">
+                        <div class="stat-icon-kids mb-2">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <h3 class="fw-bold mb-0">100+</h3>
+                        <p class="mb-0">Badges to Earn</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-card-kids text-center">
+                        <div class="stat-icon-kids mb-2">
+                            <i class="fas fa-gamepad"></i>
+                        </div>
+                        <h3 class="fw-bold mb-0">20+</h3>
+                        <p class="mb-0">Cool Games</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section class="kids-courses py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="badge-kids mb-3 d-inline-block">🚀 Start Here</span>
+                <h2 class="fw-bold">Choose Your Adventure!</h2>
+                <p class="text-muted">Pick a course and start your coding journey</p>
+            </div>
+            
+            <div class="row g-4" id="kidsCourses">
+                <!-- Course cards will be loaded via JS -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="kids-course-card">
+                        <div class="course-image">
+                            <img src="https://images.unsplash.com/photo-1612036782180-6f0b6cd846fe?w=400&h=200&fit=crop" alt="Scratch">
+                            <span class="course-badge">Ages 6-10</span>
+                        </div>
+                        <div class="course-content">
+                            <h5>🎮 Scratch Basics</h5>
+                            <p class="small text-muted mb-2">Learn coding with colorful blocks!</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="text-warning"><i class="fas fa-star"></i> 4.9</span>
+                                <span class="badge-kids-light">8 Lessons</span>
+                            </div>
+                            <a href="course-details.html?id=1" class="btn btn-kids-primary w-100 mt-3">Start Course →</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3">
+                    <div class="kids-course-card">
+                        <div class="course-image">
+                            <img src="https://images.unsplash.com/photo-1526379095098-d400fd0bf935?w=400&h=200&fit=crop" alt="Python">
+                            <span class="course-badge">Ages 8-12</span>
+                        </div>
+                        <div class="course-content">
+                            <h5>🐍 Python for Kids</h5>
+                            <p class="small text-muted mb-2">Write your first code!</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="text-warning"><i class="fas fa-star"></i> 4.8</span>
+                                <span class="badge-kids-light">10 Lessons</span>
+                            </div>
+                            <a href="course-details.html?id=2" class="btn btn-kids-primary w-100 mt-3">Start Course →</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3">
+                    <div class="kids-course-card">
+                        <div class="course-image">
+                            <img src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?w=400&h=200&fit=crop" alt="Web Dev">
+                            <span class="course-badge">Ages 9-14</span>
+                        </div>
+                        <div class="course-content">
+                            <h5>🌐 Web Builders</h5>
+                            <p class="small text-muted mb-2">Create awesome web pages!</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="text-warning"><i class="fas fa-star"></i> 4.7</span>
+                                <span class="badge-kids-light">12 Lessons</span>
+                            </div>
+                            <a href="course-details.html?id=3" class="btn btn-kids-primary w-100 mt-3">Start Course →</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3">
+                    <div class="kids-course-card">
+                        <div class="course-image">
+                            <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=400&h=200&fit=crop" alt="Game Design">
+                            <span class="course-badge">Ages 10-14</span>
+                        </div>
+                        <div class="course-content">
+                            <h5>🎯 Game Design</h5>
+                            <p class="small text-muted mb-2">Design your own games!</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="text-warning"><i class="fas fa-star"></i> 4.9</span>
+                                <span class="badge-kids-light">15 Lessons</span>
+                            </div>
+                            <a href="course-details.html?id=4" class="btn btn-kids-primary w-100 mt-3">Start Course →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Kids Love Section -->
+    <section class="why-kids py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="badge-kids mb-3 d-inline-block">⭐ Why Kids Love Us</span>
+                <h2 class="fw-bold">Learning is Fun!</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="feature-card-kids text-center p-4">
+                        <div class="feature-icon-kids mb-3">
+                            <i class="fas fa-puzzle-piece"></i>
+                        </div>
+                        <h5>Puzzle & Games</h5>
+                        <p class="text-muted mb-0">Learn programming through fun puzzles and challenges!</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card-kids text-center p-4">
+                        <div class="feature-icon-kids mb-3">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <h5>Earn Badges</h5>
+                        <p class="text-muted mb-0">Collect cool badges and achievements as you learn!</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card-kids text-center p-4">
+                        <div class="feature-icon-kids mb-3">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h5>Fun Community</h5>
+                        <p class="text-muted mb-0">Join thousands of other young coders learning together!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="kids-cta py-5">
+        <div class="container">
+            <div class="cta-card-kids p-5 text-center">
+                <h2 class="fw-bold mb-3">🎉 Start Your Coding Adventure!</h2>
+                <p class="mb-4">Join thousands of kids who are learning to code the fun way!</p>
+                <a href="courses.html" class="btn btn-kids-primary btn-lg px-5">
+                    <i class="fas fa-rocket me-2"></i> Get Started Free
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="kids-footer py-4">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-4 text-center text-md-start mb-3 mb-md-0">
+                    <a href="index.html" class="kids-logo d-inline-flex align-items-center">
+                        <i class="fas fa-robot me-2"></i>
+                        <span>Kids Coding Zone</span>
+                    </a>
+                </div>
+                <div class="col-md-4 text-center mb-3 mb-md-0">
+                    <p class="mb-0 text-muted">Made with ❤️ for young coders</p>
+                </div>
+                <div class="col-md-4 text-center text-md-end">
+                    <a href="../../index.html" class="text-muted text-decoration-none me-3">Main Site</a>
+                    <a href="#" class="text-muted text-decoration-none">Parents</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- XP Notification Toast -->
+    <div id="xpToast" class="xp-toast">
+        <div class="xp-toast-content">
+            <i class="fas fa-star text-warning"></i>
+            <div>
+                <strong>+<span id="xpAmount">10</span> XP!</strong>
+                <p class="mb-0 small" id="xpReason">Lesson Complete!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="assets/js/kids-main.js"></script>
+    
+    <script>
+        $(document).ready(function() {
+            // Load user data
+            loadKidsProfile();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Achievements - Kids Coding Zone</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/css/kids-style.css">
+</head>
+<body class="kids-theme">
+    
+    <!-- Navigation -->
+    <nav class="kids-navbar">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center py-2">
+                <a href="index.html" class="kids-logo d-flex align-items-center">
+                    <div class="logo-icon me-2"><i class="fas fa-robot"></i></div>
+                    <span class="fw-bold">Kids Coding Zone</span>
+                </a>
+                <div class="d-flex align-items-center gap-3">
+                    <div class="kids-xp-display">
+                        <i class="fas fa-star text-warning me-1"></i>
+                        <span id="totalXp">0</span> XP
+                    </div>
+                    <div class="dropdown">
+                        <button class="btn btn-kids-profile dropdown-toggle" data-bs-toggle="dropdown">
+                            <img src="https://img.icons8.com/color/96/robot.png" class="rounded-circle me-1" width="32" height="32">
+                            <span>Kid</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="dashboard.html">Dashboard</a></li>
+                            <li><a class="dropdown-item" href="achievements.html">Badges</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section class="py-5" style="background: linear-gradient(135deg, #FFD93D, #FF6B6B);">
+        <div class="container text-center text-white">
+            <h1 class="fw-bold mb-2">🏆 My Badges!</h1>
+            <p class="mb-0">Collect badges as you learn</p>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="py-4">
+        <div class="container">
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-4">
+                    <div class="stat-card-kids text-center">
+                        <h3 class="fw-bold mb-0" id="badgesEarned">0</h3>
+                        <p class="mb-0">Badges Earned</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-card-kids text-center">
+                        <h3 class="fw-bold mb-0" id="totalBadges">10</h3>
+                        <p class="mb-0">Total Badges</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Badges Grid -->
+    <section class="py-4">
+        <div class="container">
+            <div class="row g-4" id="badgesGrid">
+                <!-- Badge 1: First Steps -->
+                <div class="col-6 col-md-4 col-lg-3">
+                    <div class="badge-card gold" id="badge-1">
+                        <div class="badge-icon"><i class="fas fa-star"></i></div>
+                        <h6 class="fw-bold">First Steps</h6>
+                        <p class="small text-muted mb-2">Complete your first lesson</p>
+                        <span class="badge bg-success">Earned!</span>
+                    </div>
+                </div>
+                
+                <!-- Badge 2: Code Explorer -->
+                <div class="col-6 col-md-4 col-lg-3">
+                    <div class="badge-card" id="badge-2">
+                        <div class="badge-icon"><i class="fas fa-compass"></i></div>
+                        <h6 class="fw-bold">Code Explorer</h6>
+                        <p class="small text-muted mb-2">Complete 5 lessons</p>
+                        <span class="badge bg-secondary">50 XP</span>
+                    </div>
+                </div>
+                
+                <!-- Badge 3: Block Builder -->
+                <div class="col-6 col-md-4 col-lg-3">
+                    <div class="badge-card" id="badge-3">
+                        <div class="badge-icon"><i class="fas fa-cubes"></i></div>
+                        <h6 class="fw-bold">Block Builder</h6>
+                        <p class="small text-muted mb-2">Complete 10 lessons</p>
+                        <span class="badge bg-secondary">100 XP</span>
+                    </div>
+                </div>
+                
+                <!-- Badge 4: Problem Solver -->
+                <div class="col-6 col-md-4 col-lg-3">
+                    <div class="badge-card" id="badge-4">
+                        <div class="badge-icon"><i class="fas fa-puzzle-piece"></i></div>
+                        <h6 class="fw-bold">Problem Solver</h6>
+                        <p class="small text-muted mb-2">Complete 25 lessons</p>
+                        <span class="badge bg-secondary">250 XP</span>
+                    </div>
+                </div>
+                
+                <!-- Badge 5: Coding Wizard -->
+                <div class="col-6 col-md-4 col-lg-3">
+                    <div class="badge-card" id="badge-5">
+                        <div class="badge-icon"><i class="fas fa-hat-wizard"></i></div>
+                        <h6 class="fw-bold">Coding Wizard</h6>
+                        <p class="small text-muted mb-2">Complete 50 lessons</p>
+                        <span class="badge bg-secondary">500 XP</span>
+                    </div>
+                </div>
+                
+                <!-- Badge 6: Speed Coder -->
+                <div class="col-6 col-md-4 col-lg-3">
+                    <div class="badge-card" id="badge-6">
+                        <div class="badge-icon"><i class="fas fa-bolt"></i></div>
+                        <h6 class="fw-bold">Speed Coder</h6>
+                        <p class="small text-muted mb-2">Complete lesson in 2 min</p>
+                        <span class="badge bg-secondary">75 XP</span>
+                    </div>
+                </div>
+                
+                <!-- Badge 7: Quiz Master -->
+                <div class="col-6 col-md-4 col-lg-3">
+                    <div class="badge-card" id="badge-7">
+                        <div class="badge-icon"><i class="fas fa-graduation-cap"></i></div>
+                        <h6 class="fw-bold">Quiz Master</h6>
+                        <p class="small text-muted mb-2">Score 100% on 5 quizzes</p>
+                        <span class="badge bg-secondary">150 XP</span>
+                    </div>
+                </div>
+                
+                <!-- Badge 8: Streak Starter -->
+                <div class="col-6 col-md-4 col-lg-3">
+                    <div class="badge-card" id="badge-8">
+                        <div class="badge-icon"><i class="fas fa-fire"></i></div>
+                        <h6 class="fw-bold">Streak Starter</h6>
+                        <p class="small text-muted mb-2">Login 3 days in a row</p>
+                        <span class="badge bg-secondary">30 XP</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- XP Toast -->
+    <div id="xpToast" class="xp-toast">
+        <div class="xp-toast-content">
+            <i class="fas fa-star text-warning"></i>
+            <div><strong>+<span id="xpAmount">10</span> XP!</strong></div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/kids-main.js"></script>
+    
+    <script>
+        $(document).ready(function() {
+            const data = loadKidsProfile();
+            
+            // Update XP display
+            $('#totalXp').text(data.xp);
+            $('#badgesEarned').text(data.badges.length);
+            
+            // Update badge states
+            const badgeThresholds = [1, 5, 10, 25, 50];
+            const completedLessons = data.completedLessons.length;
+            
+            for (let i = 0; i < 5; i++) {
+                const badgeId = i + 1;
+                const badgeEl = $('#badge-' + badgeId);
+                
+                if (completedLessons >= badgeThresholds[i]) {
+                    badgeEl.addClass('gold');
+                    if (!data.badges.includes(badgeId)) {
+                        data.badges.push(badgeId);
+                    }
+                    badgeEl.find('.badge').removeClass('bg-secondary').addClass('bg-success').text('Earned!');
+                }
+            }
+            
+            localStorage.setItem('kidsData', JSON.stringify(data));
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Dashboard - Kids Coding Zone</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/css/kids-style.css">
+</head>
+<body class="kids-dashboard">
+    
+    <!-- Navigation -->
+    <nav class="kids-navbar">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center py-2">
+                <a href="index.html" class="kids-logo d-flex align-items-center">
+                    <div class="logo-icon me-2"><i class="fas fa-robot"></i></div>
+                    <span class="fw-bold">Kids Coding Zone</span>
+                </a>
+                <div class="d-flex align-items-center gap-3">
+                    <div class="kids-xp-display">
+                        <i class="fas fa-star text-warning me-1"></i>
+                        <span id="totalXp">0</span> XP
+                    </div>
+                    <div class="dropdown">
+                        <button class="btn btn-kids-profile dropdown-toggle" data-bs-toggle="dropdown">
+                            <img src="https://img.icons8.com/color/96/robot.png" class="rounded-circle me-1" width="32" height="32" id="userAvatar">
+                            <span id="userName">Kid</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="dashboard.html"><i class="fas fa-user me-2"></i>My Profile</a></li>
+                            <li><a class="dropdown-item" href="achievements.html"><i class="fas fa-trophy me-2"></i>My Badges</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="../login.html"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-5">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-lg-3">
+                <div class="kids-sidebar">
+                    <!-- Profile Card -->
+                    <div class="profile-card">
+                        <img src="https://img.icons8.com/color/96/robot.png" class="profile-avatar" id="profileAvatar">
+                        <h4 class="fw-bold" id="profileName">Young Coder</h4>
+                        <p class="mb-0 opacity-75">Learning since today!</p>
+                        <span class="level-badge">Level <span id="levelNum">1</span></span>
+                    </div>
+                    
+                    <!-- XP Progress -->
+                    <div class="xp-progress-card">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="fw-bold">XP Progress</span>
+                            <span class="text-muted small"><span id="currentXp">0</span> / <span id="nextLevelXp">100</span></span>
+                        </div>
+                        <div class="xp-progress-bar">
+                            <div class="progress-fill" style="width: 0%"></div>
+                        </div>
+                        <p class="small text-muted mt-2 mb-0"><span id="xpToNext">100</span> XP to Level <span id="nextLevel">2</span></p>
+                    </div>
+                    
+                    <!-- Nav -->
+                    <nav class="nav flex-column">
+                        <a class="nav-link active" href="dashboard.html"><i class="fas fa-home"></i> Home</a>
+                        <a class="nav-link" href="courses.html"><i class="fas fa-book"></i> My Courses</a>
+                        <a class="nav-link" href="games.html"><i class="fas fa-gamepad"></i> Games</a>
+                        <a class="nav-link" href="achievements.html"><i class="fas fa-trophy"></i> Badges</a>
+                        <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#avatarModal"><i class="fas fa-user-circle"></i> Change Avatar</a>
+                    </nav>
+                </div>
+            </div>
+            
+            <!-- Main Content -->
+            <div class="col-lg-9">
+                <!-- Welcome Banner -->
+                <div class="card border-0 shadow-sm mb-4" style="background: linear-gradient(135deg, #FF6B6B, #6C5CE7); border-radius: 25px;">
+                    <div class="card-body p-4 text-white">
+                        <div class="row align-items-center">
+                            <div class="col-md-8">
+                                <h3 class="fw-bold mb-2">Welcome back, <span id="welcomeName">Coder</span>! 👋</h3>
+                                <p class="mb-0">Ready to continue your coding adventure?</p>
+                            </div>
+                            <div class="col-md-4 text-md-end">
+                                <a href="courses.html" class="btn btn-light btn-lg">
+                                    <i class="fas fa-play me-2"></i> Continue Learning
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Stats Row -->
+                <div class="row g-4 mb-4">
+                    <div class="col-md-4">
+                        <div class="stat-card-kids text-center">
+                            <div class="stat-icon-kids mb-2"><i class="fas fa-book-open"></i></div>
+                            <h3 class="fw-bold mb-0" id="lessonsCompleted">0</h3>
+                            <p class="mb-0">Lessons Completed</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="stat-card-kids text-center">
+                            <div class="stat-icon-kids mb-2"><i class="fas fa-trophy"></i></div>
+                            <h3 class="fw-bold mb-0" id="badgesEarned">0</h3>
+                            <p class="mb-0">Badges Earned</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="stat-card-kids text-center">
+                            <div class="stat-icon-kids mb-2"><i class="fas fa-fire"></i></div>
+                            <h3 class="fw-bold mb-0" id="streakDays">0</h3>
+                            <p class="mb-0">Day Streak</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Continue Learning -->
+                <h4 class="fw-bold mb-3">Continue Learning 🎮</h4>
+                <div class="row g-4 mb-4" id="continueLearning">
+                    <div class="col-md-6">
+                        <div class="kids-course-card">
+                            <div class="course-image">
+                                <img src="https://images.unsplash.com/photo-1612036782180-6f0b6cd846fe?w=400&h=200&fit=crop" alt="Scratch">
+                            </div>
+                            <div class="course-content">
+                                <h5>🎮 Scratch Basics</h5>
+                                <div class="mb-2">
+                                    <div class="d-flex justify-content-between mb-1">
+                                        <small class="text-muted">Progress</small>
+                                        <small class="fw-bold text-primary">25%</small>
+                                    </div>
+                                    <div class="progress" style="height: 8px;">
+                                        <div class="progress-bar" style="width: 25%"></div>
+                                    </div>
+                                </div>
+                                <a href="lesson.html?course=1&lesson=2" class="btn btn-kids-primary w-100">Continue →</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Recent Badges -->
+                <h4 class="fw-bold mb-3">Recent Badges 🏆</h4>
+                <div class="row g-4" id="recentBadges">
+                    <div class="col-12 text-center py-4">
+                        <p class="text-muted">Complete lessons to earn badges!</p>
+                        <a href="achievements.html" class="btn btn-kids-secondary">View All Badges</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Avatar Modal -->
+    <div class="modal fade" id="avatarModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content" style="border-radius: 25px; border: none;">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title fw-bold">Choose Your Avatar</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="avatarPickerContent">
+                    <!-- Avatar options will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- XP Toast -->
+    <div id="xpToast" class="xp-toast">
+        <div class="xp-toast-content">
+            <i class="fas fa-star text-warning"></i>
+            <div>
+                <strong>+<span id="xpAmount">10</span> XP!</strong>
+                <p class="mb-0 small" id="xpReason">Lesson Complete!</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/kids-main.js"></script>
+    
+    <script>
+        $(document).ready(function() {
+            // Update dashboard with user data
+            const data = loadKidsProfile();
+            
+            $('#welcomeName').text(data.name || 'Coder');
+            $('#profileName').text(data.name || 'Young Coder');
+            $('#totalXp').text(data.xp);
+            $('#currentXp').text(data.xp);
+            $('#levelNum').text(data.level);
+            $('#lessonsCompleted').text(data.completedLessons.length);
+            $('#badgesEarned').text(data.badges.length);
+            
+            // Calculate XP progress
+            const levelThresholds = [0, 100, 250, 500, 1000, 2000, 3500, 5500, 8000, 12000];
+            const nextLevel = Math.min(data.level, 9);
+            const nextLevelXp = levelThresholds[nextLevel];
+            const currentLevelXp = levelThresholds[data.level - 1] || 0;
+            const xpInLevel = data.xp - currentLevelXp;
+            const xpNeeded = nextLevelXp - currentLevelXp;
+            const progress = (xpInLevel / xpNeeded) * 100;
+            
+            $('#nextLevelXp').text(nextLevelXp);
+            $('#nextLevel').text(data.level + 1);
+            $('#xpToNext').text(Math.max(0, xpNeeded - xpInLevel));
+            $('.progress-fill').css('width', Math.min(progress, 100) + '%');
+            
+            // Update avatar
+            const avatarUrls = {
+                'avatar-1': 'https://img.icons8.com/color/96/robot.png',
+                'avatar-2': 'https://img.icons8.com/color/96/rocket--v1.png',
+                'avatar-3': 'https://img.icons8.com/color/96/rocket.png',
+                'avatar-4': 'https://img.icons8.com/color/96/astronaut.png'
+            };
+            const avatarUrl = avatarUrls[data.avatar] || avatarUrls['avatar-1'];
+            $('#profileAvatar').attr('src', avatarUrl);
+            $('#userAvatar').attr('src', avatarUrl);
+        });
+    </script>
+</body>
+</html>

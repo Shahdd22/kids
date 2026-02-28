@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Games - Kids Coding Zone</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/css/kids-style.css">
+</head>
+<body class="kids-theme">
+    
+    <!-- Navigation -->
+    <nav class="kids-navbar">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center py-2">
+                <a href="index.html" class="kids-logo d-flex align-items-center">
+                    <div class="logo-icon me-2"><i class="fas fa-robot"></i></div>
+                    <span class="fw-bold">Kids Coding Zone</span>
+                </a>
+                <div class="d-flex align-items-center gap-3">
+                    <div class="kids-xp-display">
+                        <i class="fas fa-star text-warning me-1"></i>
+                        <span id="totalXp">0</span> XP
+                    </div>
+                    <div class="dropdown">
+                        <button class="btn btn-kids-profile dropdown-toggle" data-bs-toggle="dropdown">
+                            <img src="https://img.icons8.com/color/96/robot.png" class="rounded-circle me-1" width="32" height="32">
+                            <span>Kid</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="dashboard.html">Dashboard</a></li>
+                            <li><a class="dropdown-item" href="achievements.html">Badges</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section class="py-5" style="background: linear-gradient(135deg, #6C5CE7, #FF6B6B);">
+        <div class="container text-center text-white">
+            <h1 class="fw-bold mb-2">🎮 Fun Games!</h1>
+            <p class="mb-0">Play games and earn XP!</p>
+        </div>
+    </section>
+
+    <!-- Games Grid -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row g-4">
+                <!-- Quiz Game -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="game-card" onclick="startQuiz()">
+                        <div class="game-image" style="background: linear-gradient(135deg, #FF6B6B, #FF8E8E);">
+                            ❓
+                        </div>
+                        <div class="game-content text-center">
+                            <h5 class="fw-bold">Quiz Time!</h5>
+                            <p class="text-muted small mb-3">Test your coding knowledge</p>
+                            <span class="badge-kids"><i class="fas fa-star me-1"></i> +50 XP</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Match Game -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="game-card" onclick="startMatchGame()">
+                        <div class="game-image" style="background: linear-gradient(135deg, #6C5CE7, #8B7CF7);">
+                            🔗
+                        </div>
+                        <div class="game-content text-center">
+                            <h5 class="fw-bold">Match Pairs!</h5>
+                            <p class="text-muted small mb-3">Match code to output</p>
+                            <span class="badge-kids"><i class="fas fa-star me-1"></i> +40 XP</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Drag Answer -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="game-card" onclick="startDragGame()">
+                        <div class="game-image" style="background: linear-gradient(135deg, #00C9A7, #4EDCD4);">
+                            🧩
+                        </div>
+                        <div class="game-content text-center">
+                            <h5 class="fw-bold">Drag Answer!</h5>
+                            <p class="text-muted small mb-3">Drag the correct answer</p>
+                            <span class="badge-kids"><i class="fas fa-star me-1"></i> +45 XP</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Puzzle -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="game-card" onclick="startPuzzle()">
+                        <div class="game-image" style="background: linear-gradient(135deg, #FFD93D, #FFE566);">
+                            🧩
+                        </div>
+                        <div class="game-content text-center">
+                            <h5 class="fw-bold">Code Puzzle!</h5>
+                            <p class="text-muted small mb-3">Solve the puzzle</p>
+                            <span class="badge-kids"><i class="fas fa-star me-1"></i> +60 XP</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Game Modal -->
+    <div class="modal fade" id="gameModal" tabindex="-1" style="display: none;">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content" style="border-radius: 25px; border: none; background: #1E1E1E;">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title text-white fw-bold" id="gameTitle">Quiz Game</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="gameContent">
+                    <!-- Game content loads here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- XP Toast -->
+    <div id="xpToast" class="xp-toast">
+        <div class="xp-toast-content">
+            <i class="fas fa-star text-warning"></i>
+            <div><strong>+<span id="xpAmount">10</span> XP!</strong></div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+    <script src="assets/js/kids-main.js"></script>
+    
+    <script>
+        let currentGame = null;
+        
+        // Quiz Questions
+        const quizData = [
+            {
+                question: "What does print() do in Python?",
+                options: [
+                    { text: "Prints text to the screen", correct: true },
+                    { text: "Deletes a file", correct: false },
+                    { text: "Makes the computer bigger", correct: false },
+                    { text: "Plays music", correct: false }
+                ]
+            },
+            {
+                question: "Which symbol is used for comments in Python?",
+                options: [
+                    { text: "//", correct: false },
+                    { text: "/* */", correct: false },
+                    { text: "#", correct: true },
+                    { text: "<!-- -->", correct: false }
+                ]
+            },
+            {
+                question: "What is a variable?",
+                options: [
+                    { text: "A type of virus", correct: false },
+                    { text: "A container for storing data", correct: true },
+                    { text: "A programming language", correct: false },
+                    { text: "A type of loop", correct: false }
+                ]
+            }
+        ];
+        
+        // Match pairs
+        const matchPairs = [
+            { code: "print(2 + 2)", output: "4" },
+            { code: "print('Hello')", output: "Hello" },
+            { code: "print(10 - 5)", output: "5" },
+            { code: "print('Hi' + 'Bye')", output: "HiBye" }
+        ];
+        
+        // Drag questions
+        const dragQuestions = [
+            { question: "What is 5 + 3?", answers: [{text: "8", correct: true}, {text: "10", correct: false}, {text: "7", correct: false}] },
+            { question: "What is 12 - 4?", answers: [{text: "8", correct: true}, {text: "6", correct: false}, {text: "9", correct: false}] }
+        ];
+        
+        function startQuiz() {
+            currentGame = 'quiz';
+            $('#gameTitle').text('❓ Quiz Time!');
+            $('#gameContent').html(`
+                <div id="quizContainer">
+                    <div class="mb-4">
+                        <span class="text-muted">Question <span id="qNum">1</span> of ${quizData.length}</span>
+                    </div>
+                    <h5 class="text-white mb-4" id="questionText"></h5>
+                    <div id="quizOptions"></div>
+                </div>
+            `);
+            $('#gameModal').modal('show');
+            initQuiz(quizData);
+        }
+        
+        function startMatchGame() {
+            currentGame = 'match';
+            $('#gameTitle').text('🔗 Match Pairs!');
+            $('#gameContent').html(`
+                <div class="text-center mb-4">
+                    <small class="text-muted">Match each code with its output!</small>
+                </div>
+                <div class="row g-3" id="matchContainer" style="min-height: 300px;"></div>
+                <div id="matchResult"></div>
+            `);
+            $('#gameModal').modal('show');
+            initMatchGame(matchPairs);
+        }
+        
+        function startDragGame() {
+            currentGame = 'drag';
+            $('#gameTitle').text('🧩 Drag Answer!');
+            $('#gameContent').html(`
+                <div class="mb-4">
+                    <span class="text-muted">Question <span id="dragQNum">1</span> of ${dragQuestions.length}</span>
+                </div>
+                <h5 class="text-white mb-4" id="questionText"></h5>
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6 class="text-muted mb-2">Drag your answer:</h6>
+                        <div id="answersContainer"></div>
+                    </div>
+                    <div class="col-md-6">
+                        <h6 class="text-muted mb-2">Drop here:</h6>
+                        <div class="drop-zone" id="dropZone">
+                            <p class="text-muted mb-0">Drop answer here!</p>
+                        </div>
+                    </div>
+                </div>
+                <div id="gameResult" class="mt-4"></div>
+            `);
+            $('#gameModal').modal('show');
+            initDragAnswer(dragQuestions);
+        }
+        
+        function startPuzzle() {
+            $('#gameTitle').text('🧩 Code Puzzle!');
+            $('#gameContent').html(`
+                <div class="text-center py-5">
+                    <h5 class="text-white mb-3">Coming Soon!</h5>
+                    <p class="text-muted">New puzzles are being prepared for you!</p>
+                </div>
+            `);
+            $('#gameModal').modal('show');
+        }
+        
+        $(document).ready(function() {
+            loadKidsProfile();
+        });
+    </script>
+</body>
+</html>

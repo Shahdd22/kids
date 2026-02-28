@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coding Lesson - Kids Coding Zone</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Nunito:wght@400;600;700;800&family=Courier+Prime&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/css/kids-style.css">
+    <style>
+        body { background: #1E1E1E !important; }
+        .coding-lesson { background: #1E1E1E; }
+        .block-item { cursor: grab; user-select: none; }
+        .code-block { 
+            background: #2D2D2D; 
+            padding: 12px 15px; 
+            margin-bottom: 8px; 
+            border-radius: 8px; 
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .code-block .block-type {
+            background: #007ACC;
+            padding: 4px 10px;
+            border-radius: 5px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .code-block .block-text { flex: 1; font-family: 'Courier Prime', monospace; }
+        .code-block .remove-block {
+            background: none;
+            border: none;
+            color: #666;
+            cursor: pointer;
+        }
+        .code-block .remove-block:hover { color: #FF6B6B; }
+        .output-line { margin: 5px 0; }
+    </style>
+</head>
+<body class="coding-lesson">
+    
+    <!-- Header -->
+    <header class="coding-header">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center gap-3">
+                    <a href="courses.html" class="text-white">
+                        <i class="fas fa-arrow-left fs-4"></i>
+                    </a>
+                    <div>
+                        <h5 class="mb-0 fw-bold text-white">Scratch Basics</h5>
+                        <small class="text-muted">Lesson 2: Make Your Sprite Move</small>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center gap-3">
+                    <span class="badge-kids">
+                        <i class="fas fa-star me-1"></i> +15 XP
+                    </span>
+                    <button class="btn btn-outline-light rounded-pill" onclick="resetCode()">
+                        <i class="fas fa-redo me-1"></i> Reset
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container py-4">
+        <div class="row">
+            <!-- Instructions -->
+            <div class="col-lg-4 mb-4">
+                <div class="card border-0" style="background: #252526; border-radius: 15px;">
+                    <div class="card-body p-4">
+                        <h5 class="fw-bold text-white mb-3">📝 Instructions</h5>
+                        <p class="text-muted mb-3">
+                            Help the cat move forward! Drag the blocks to make the cat walk.
+                        </p>
+                        <div class="d-flex align-items-center gap-2 mb-3">
+                            <img src="https://img.icons8.com/color/48/cat.png" width="40" alt="Cat">
+                            <div>
+                                <small class="text-muted">Your Character</small>
+                                <h6 class="mb-0 text-white">🧀 Kitty</h6>
+                            </div>
+                        </div>
+                        <hr style="border-color: #3C3C3C;">
+                        <h6 class="text-white mb-2">💡 Hint:</h6>
+                        <p class="text-muted small mb-0">
+                            Use the "move forward" block to make your character move right!
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Preview -->
+                <div class="card border-0 mt-3" style="background: #252526; border-radius: 15px;">
+                    <div class="card-body p-4">
+                        <h6 class="text-white mb-3">👀 Preview</h6>
+                        <div style="background: #1a1a1a; border-radius: 10px; height: 200px; display: flex; align-items: center; justify-content: center;">
+                            <div id="previewCat" style="font-size: 4rem; transition: transform 0.5s;">🐱</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Code Editor -->
+            <div class="col-lg-8">
+                <!-- Block Palette -->
+                <div class="block-palette mb-4">
+                    <h6 class="text-white mb-3">🧩 Code Blocks (Drag these!)</h6>
+                    <div class="row g-2">
+                        <div class="col-auto">
+                            <div class="block-item print" data-type="print" draggable="true">
+                                <i class="fas fa-print me-2"></i> print("Hello")
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <div class="block-item move" data-type="move" draggable="true">
+                                <i class="fas fa-arrow-right me-2"></i> move forward
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <div class="block-item repeat" data-type="repeat" draggable="true">
+                                <i class="fas fa-redo me-2"></i> repeat 3 times
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <div class="block-item variable" data-type="variable" draggable="true">
+                                <i class="fas fa-box me-2"></i> set x = 10
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Coding Area -->
+                <div class="card border-0 mb-4" style="background: #1E1E1E; border-radius: 15px;">
+                    <div class="card-header border-0 d-flex justify-content-between align-items-center" style="background: #2D2D2D; border-radius: 15px 15px 0 0;">
+                        <span class="text-white fw-bold">📝 Your Code</span>
+                        <small class="text-muted">Drag blocks here</small>
+                    </div>
+                    <div class="card-body" style="min-height: 250px;">
+                        <div class="coding-area" id="codingArea">
+                            <p class="text-muted text-center py-5">
+                                👆 Drag code blocks here to start coding!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Controls -->
+                <div class="d-flex justify-content-between align-items-center">
+                    <button class="btn btn-kids-primary btn-lg" onclick="runCode()">
+                        <i class="fas fa-play me-2"></i> Run Code ▶️
+                    </button>
+                    <a href="course-details.html?id=1" class="btn btn-outline-light rounded-pill">
+                        Next Lesson →
+                    </a>
+                </div>
+                
+                <!-- Output Console -->
+                <div class="card border-0 mt-4" style="background: #0C0C0C; border-radius: 15px;">
+                    <div class="card-header border-0" style="background: #1a1a1a; border-radius: 15px 15px 0 0;">
+                        <span class="text-success fw-bold">📟 Output</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="output-console" id="outputConsole">
+                            <span class="text-muted">Click "Run Code" to see output...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- XP Notification -->
+    <div id="xpToast" class="xp-toast">
+        <div class="xp-toast-content">
+            <i class="fas fa-star text-warning"></i>
+            <div>
+                <strong>+<span id="xpAmount">15</span> XP!</strong>
+                <p class="mb-0 small" id="xpReason">Code Executed!</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/kids-main.js"></script>
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+    
+    <script>
+        // Initialize drag and drop
+        $(document).ready(function() {
+            initCodeEditor();
+            loadKidsProfile();
+        });
+        
+        function initCodeEditor() {
+            const blocks = $('.block-item');
+            const codingArea = $('#codingArea');
+            
+            blocks.draggable({
+                helper: 'clone',
+                revert: 'invalid'
+            });
+            
+            codingArea.droppable({
+                accept: '.block-item',
+                over: function(event, ui) {
+                    $(this).addClass('drag-over');
+                },
+                out: function(event, ui) {
+                    $(this).removeClass('drag-over');
+                },
+                drop: function(event, ui) {
+                    $(this).removeClass('drag-over');
+                    const blockType = $(ui.draggable).data('type');
+                    const blockText = $(ui.draggable).text().trim();
+                    
+                    // Remove placeholder
+                    if ($(this).find('.text-muted').length) {
+                        $(this).html('');
+                    }
+                    
+                    addBlockToArea(blockType, blockText);
+                }
+            });
+        }
+        
+        function addBlockToArea(type, text) {
+            const codingArea = $('#codingArea');
+            const typeColors = {
+                'print': '#4EC9B0',
+                'move': '#CE9178', 
+                'repeat': '#C586C0',
+                'variable': '#9CDCFE'
+            };
+            
+            const blockHtml = `
+                <div class="code-block" data-type="${type}">
+                    <span class="block-type" style="background: ${typeColors[type]}">${type}</span>
+                    <span class="block-text">${text}</span>
+                    <button class="remove-block" onclick="$(this).parent().remove()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            `;
+            codingArea.append(blockHtml);
+        }
+        
+        function runCode() {
+            const blocks = $('.code-block');
+            const output = $('#outputConsole');
+            const previewCat = $('#previewCat');
+            
+            if (blocks.length === 0) {
+                output.html('<span class="text-warning">👆 Drag some blocks first!</span>');
+                return;
+            }
+            
+            output.html('');
+            let catPosition = 0;
+            let outputText = '';
+            
+            blocks.each(function(index) {
+                const type = $(this).data('type');
+                const text = $(this).find('.block-text').text().trim();
+                
+                setTimeout(() => {
+                    switch(type) {
+                        case 'print':
+                            outputText += `<div class="output-line text-white">${text}</div>`;
+                            break;
+                        case 'move':
+                            catPosition += 30;
+                            previewCat.css('transform', `translateX(${catPosition}px)`);
+                            outputText += `<div class="output-line text-info">→ Moving... (${catPosition}px)</div>`;
+                            break;
+                        case 'repeat':
+                            outputText += `<div class="output-line text-purple">🔄 Repeating 3 times...</div>`;
+                            break;
+                        case 'variable':
+                            outputText += `<div class="output-line text-yellow">📦 ${text}</div>`;
+                            break;
+                    }
+                    output.html(outputText);
+                    
+                    // Last block - award XP
+                    if (index === blocks.length - 1) {
+                        setTimeout(() => {
+                            completeLesson(2, 15);
+                        }, 500);
+                    }
+                }, index * 800);
+            });
+        }
+        
+        function resetCode() {
+            $('#codingArea').html('<p class="text-muted text-center py-5">👆 Drag code blocks here to start coding!</p>');
+            $('#outputConsole').html('<span class="text-muted">Click "Run Code" to see output...</span>');
+            $('#previewCat').css('transform', 'translateX(0)');
+        }
+        
+        function completeLesson(lessonId, xpReward) {
+            // Save to localStorage
+            let data = loadKidsProfile();
+            if (!data.completedLessons.includes(lessonId)) {
+                data.completedLessons.push(lessonId);
+                data.xp += xpReward;
+                data.level = calculateLevel(data.xp);
+                localStorage.setItem('kidsData', JSON.stringify(data));
+                
+                // Show XP notification
+                showXPNotification(xpReward, 'Lesson Complete!');
+                
+                // Check for badge
+                setTimeout(() => {
+                    checkBadges();
+                }, 2000);
+            }
+        }
+    </script>
+</body>
+</html>
